@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zgabrielpedroso.github.io/P8regularizadoradeimoveis/sitemap.xml
