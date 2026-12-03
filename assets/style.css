@@ -308,3 +308,19 @@ dialog.notice::backdrop{background:rgba(16,19,21,.78);backdrop-filter:blur(4px)}
 @media(prefers-reduced-motion:no-preference){dialog.notice[open]{animation:noticeIn .35s var(--ease)}dialog.notice[open]::backdrop{animation:noticeBd .35s ease}}
 @keyframes noticeIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes noticeBd{from{opacity:0}to{opacity:1}}
+
+/* hero: sem parallax de rolagem quando o layout vira coluna única (evita a casa sobre o texto) */
+@media(max-width:1120px){.lay{translate:none!important}.art{--sy:0}}
+
+/* WhatsApp: rodapé e contato */
+.f-label{margin:0 0 var(--s2);font:600 .72rem/1 var(--fh);font-stretch:112%;text-transform:uppercase;letter-spacing:.1em;color:var(--gray)}
+.f-wa{display:inline-flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4) var(--s2) var(--s2);border:1px solid var(--edge);border-left:3px solid var(--or);background:var(--graf);text-decoration:none;transition:border-color .25s,background .25s}
+.f-wa:hover{background:var(--graf2);border-color:var(--or)}
+.f-wa-ico{display:grid;place-items:center;width:44px;height:44px;background:rgba(229,138,53,.14);flex:none}
+.f-wa-ico .wa{width:22px;height:22px;fill:var(--or)}
+.f-wa-txt{display:grid;gap:3px}
+.f-wa-txt small{font:600 .68rem/1 var(--fh);font-stretch:112%;text-transform:uppercase;letter-spacing:.12em;color:var(--gray)}
+.f-wa-txt strong{font:700 1.18rem/1.1 var(--fh);font-stretch:105%;letter-spacing:-.01em;color:var(--white);white-space:nowrap;font-variant-numeric:tabular-nums}
+.f-wa:hover .f-wa-txt strong{color:var(--or-hi)}
+.btn .wa-btn{width:18px;height:18px;fill:currentColor;flex:none}
+@media(max-width:600px){.c-side .c-mail{font-size:.9rem;letter-spacing:-.005em}}

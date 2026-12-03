@@ -7,9 +7,9 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav(true)});
 n.addEventListener('click',function(e){if(e.target.closest('a'))closeNav()});
 matchMedia('(min-width:1121px)').addEventListener('change',function(){closeNav()})}
 /* cabeçalho: estado ao rolar + parallax sutil do hero (um único rAF) */
-var art=D.querySelector('.art'),tk=0;
+var art=D.querySelector('.art'),tk=0,wide=matchMedia('(min-width:1121px)');
 function onScroll(){tk=0;var y=window.scrollY;if(top)top.classList.toggle('scrolled',y>8);
-if(art&&!rm&&y<1400)art.style.setProperty('--sy',(y*-.045).toFixed(1))}
+if(art&&!rm&&y<1400&&wide.matches)art.style.setProperty('--sy',(y*-.045).toFixed(1))}
 window.addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 if(art&&fine&&!rm){var hero=art.closest('.hero');hero.addEventListener('pointermove',function(v){var r=hero.getBoundingClientRect();art.style.setProperty('--mx',(((v.clientX-r.left)/r.width-.5)*2).toFixed(3));art.style.setProperty('--my',(((v.clientY-r.top)/r.height-.5)*2).toFixed(3))});
 hero.addEventListener('pointerleave',function(){art.style.setProperty('--mx','0');art.style.setProperty('--my','0')})}
